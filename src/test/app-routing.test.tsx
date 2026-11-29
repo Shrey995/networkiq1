@@ -24,7 +24,8 @@ describe("App routing", () => {
     const router=createRouter({routeTree,context:{queryClient:new QueryClient()}});
     const match=router.matchRoutes(`/${kind}/record-123`).at(-1);
     expect(match?.routeId).toBe(`/_authenticated/${kind}/$id`);
-    expect(match?.params['id']).toBe('record-123');
+    const params=match?.params;
+    expect(params && 'id' in params ? params.id : undefined).toBe('record-123');
   });
   it('accepts an optional query on Ask and Knowledge links',()=>{
     expect(validateQuerySearch({q:'AI engineering'})).toEqual({q:'AI engineering'});

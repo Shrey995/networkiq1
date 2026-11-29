@@ -1,5 +1,7 @@
 # NetworkIQ
-- [ ] Fix missing destination routes and validate navigation/search contracts
+- [x] Fix missing destination routes and validate navigation/search contracts
+
+## Original build backlog (outside the navigation repair)
 - [ ] Private authentication, profiles and recovery
 - [ ] Tenant-isolated repository and private archive storage
 - [ ] Validated ZIP/CSV/JSON imports, deduplication and processing history
