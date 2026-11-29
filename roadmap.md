@@ -1,4 +1,5 @@
 # NetworkIQ
+- [ ] Fix missing destination routes and validate navigation/search contracts
 - [ ] Private authentication, profiles and recovery
 - [ ] Tenant-isolated repository and private archive storage
 - [ ] Validated ZIP/CSV/JSON imports, deduplication and processing history
