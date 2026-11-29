@@ -32,3 +32,6 @@ use the editor.
 ## Application routing
 - Keep private destination pages under the authenticated pathless layout and public account/legal pages at top level; this preserves existing navigation URLs without exposing private archive screens.
 - Keep reusable destination views outside route files and validate optional search input centrally; this preserves route splitting and typed query links.
+
+## AI answer presentation
+- Render answers through the shared safe Markdown view and resolve numbered citations only against returned sources; this keeps evidence links verifiable without exposing raw IDs or rendering untrusted HTML.
