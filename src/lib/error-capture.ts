@@ -45,6 +45,13 @@ function safeStringify(value: unknown): string {
   }
 }
 
+const EMAIL_PATTERN = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+
+// Strip personal data (email addresses) from anything written to server logs.
+export function redactSensitive(value: unknown): unknown {
+  return typeof value === "string" ? value.replace(EMAIL_PATTERN, "[redacted-email]") : value;
+}
+
 function isErrorLike(value: unknown): value is Error {
   return value instanceof Error;
 }
@@ -59,7 +66,7 @@ console.error = (...args: unknown[]) => {
     record(arg);
     return describeError(arg);
   });
-  originalConsoleError(...expanded);
+  originalConsoleError(...expanded.map(redactSensitive));
 };
 
 if (typeof globalThis.addEventListener === "function") {
