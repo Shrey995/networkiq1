@@ -26,7 +26,7 @@ export const askNetworkIQ=createServerFn({method:'POST'}).middleware([requireSup
     const parsed=outputSchema.parse(JSON.parse(text));const used=sources.filter(s=>parsed.source_ids.includes(s.id));
     if(!used.length)throw new Error('The answer did not include verifiable archive sources. Try a narrower question.');
     if(!conversationId){const created=await db.from('conversations').insert({user_id:context.userId,title:data.question.slice(0,100)}).select('id').single();if(created.error||!created.data)throw new Error('Could not save conversation.');conversationId=created.data.id;}
-    const saved=await db.from('chat_messages').insert([{user_id:context.userId,conversation_id:conversationId,role:'user',content:data.question},{user_id:context.userId,conversation_id:conversationId,role:'assistant',content:parsed.answer,sources:used}]);if(saved.error)throw new Error(saved.error.message);
+    const saved=await db.from('chat_messages').insert([{user_id:context.userId,conversation_id:conversationId,role:'user',content:data.question,sources:[]},{user_id:context.userId,conversation_id:conversationId,role:'assistant',content:parsed.answer,sources:used}]);if(saved.error)throw new Error(saved.error.message);
     return {answer:parsed.answer,sources:used,interpretations:parsed.interpretations,conversationId,evaluation:{sourceCoverage:used.length/sources.length,latency:Date.now()-started}};
   }catch(e){if(e instanceof GatewayError)throw new Error(`AI service unavailable (${e.httpStatus??e.code}). Your question is preserved. Check service access or credits before trying again.`);throw e;}
 });
