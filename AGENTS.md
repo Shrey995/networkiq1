@@ -35,3 +35,8 @@ use the editor.
 
 ## AI answer presentation
 - Render answers through the shared safe Markdown view and resolve numbered citations only against returned sources; this keeps evidence links verifiable without exposing raw IDs or rendering untrusted HTML.
+
+## Chats and features
+- Saved chats live at /chat/$id (conversation id in the route) and /ask starts a new one; threads reload from the database by URL.
+- Gamification XP/badges are pure functions in src/lib/gamification.ts derived only from real workspace counts; never award unearned progress.
+- Theme mode and accent are browser preferences in localStorage applied to <html> (.dark, data-accent); they are cosmetic, not account data.

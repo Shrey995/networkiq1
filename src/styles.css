@@ -223,3 +223,15 @@ textarea.input-control { height: auto; padding-top: 12px; min-height: 100px; }
 @media (max-width: 1100px) { .app-sidebar { width: 210px; } .app-main { margin-left: 210px; } .page-content { padding: 28px 24px; } .app-topbar { padding: 0 24px; } .module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 767px) { .app-sidebar { transform: translateX(-100%); width: 238px; } .app-sidebar.open { transform: translateX(0); box-shadow: var(--shadow-panel); } .app-main { margin-left: 0; } .page-content { padding: 24px 16px; } .app-topbar { height: 64px; padding: 0 16px; } .module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Accent themes */
+[data-accent='violet'] { --primary: oklch(0.55 0.2 295); --brand-soft: oklch(0.95 0.03 295); --secondary: oklch(0.95 0.025 295); }
+[data-accent='emerald'] { --primary: oklch(0.55 0.14 160); --brand-soft: oklch(0.95 0.03 160); --secondary: oklch(0.95 0.025 160); }
+[data-accent='rose'] { --primary: oklch(0.58 0.2 10); --brand-soft: oklch(0.95 0.03 10); --secondary: oklch(0.95 0.025 10); }
+[data-accent='amber'] { --primary: oklch(0.62 0.16 55); --brand-soft: oklch(0.95 0.04 60); --secondary: oklch(0.95 0.03 60); }
+.dark { --brand-soft: oklch(0.3 0.06 255); --success-soft: oklch(0.3 0.05 165); --violet-soft: oklch(0.3 0.06 300); --amber-soft: oklch(0.32 0.06 75); --shadow-panel: none; --gradient-banner: linear-gradient(110deg, oklch(0.25 0.05 260), oklch(0.22 0.04 200)); --primary: oklch(0.7 0.16 255); --primary-foreground: oklch(0.15 0.03 260); }
+.dark[data-accent='violet'] { --primary: oklch(0.72 0.16 295); --brand-soft: oklch(0.3 0.07 295); --secondary: oklch(0.3 0.05 295); }
+.dark[data-accent='emerald'] { --primary: oklch(0.72 0.14 160); --brand-soft: oklch(0.3 0.06 160); --secondary: oklch(0.3 0.05 160); }
+.dark[data-accent='rose'] { --primary: oklch(0.72 0.17 10); --brand-soft: oklch(0.3 0.07 10); --secondary: oklch(0.3 0.05 10); }
+.dark[data-accent='amber'] { --primary: oklch(0.76 0.15 60); --brand-soft: oklch(0.32 0.06 60); --secondary: oklch(0.3 0.05 60); }
+[data-swatch='blue'] { background: oklch(0.56 0.2 255); } [data-swatch='violet'] { background: oklch(0.55 0.2 295); } [data-swatch='emerald'] { background: oklch(0.55 0.14 160); } [data-swatch='rose'] { background: oklch(0.58 0.2 10); } [data-swatch='amber'] { background: oklch(0.62 0.16 55); }

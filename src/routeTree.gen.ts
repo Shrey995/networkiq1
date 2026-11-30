@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
 import { Route as AuthenticatedAskRouteImport } from './routes/_authenticated/ask'
 import { Route as AuthenticatedCareerRouteImport } from './routes/_authenticated/career'
 import { Route as AuthenticatedCollectionsRouteImport } from './routes/_authenticated/collections'
@@ -24,7 +25,9 @@ import { Route as AuthenticatedLearningRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedPeopleRouteImport } from './routes/_authenticated/people'
 import { Route as AuthenticatedRelationshipsRouteImport } from './routes/_authenticated/relationships'
 import { Route as AuthenticatedResearchRouteImport } from './routes/_authenticated/research'
+import { Route as AuthenticatedResumeRouteImport } from './routes/_authenticated/resume'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedChatIdRouteImport } from './routes/_authenticated/chat/$id'
 import { Route as AuthenticatedDocumentIdRouteImport } from './routes/_authenticated/document.$id'
 import { Route as AuthenticatedPersonIdRouteImport } from './routes/_authenticated/person.$id'
 
@@ -57,6 +60,12 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAchievementsRoute =
+  AuthenticatedAchievementsRouteImport.update({
+    id: '/achievements',
+    path: '/achievements',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAskRoute = AuthenticatedAskRouteImport.update({
   id: '/ask',
   path: '/ask',
@@ -104,9 +113,19 @@ const AuthenticatedResearchRoute = AuthenticatedResearchRouteImport.update({
   path: '/research',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedResumeRoute = AuthenticatedResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedChatIdRoute = AuthenticatedChatIdRouteImport.update({
+  id: '/chat/$id',
+  path: '/chat/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDocumentIdRoute = AuthenticatedDocumentIdRouteImport.update({
@@ -126,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
+  '/achievements': typeof AuthenticatedAchievementsRoute
   '/ask': typeof AuthenticatedAskRoute
   '/career': typeof AuthenticatedCareerRoute
   '/collections': typeof AuthenticatedCollectionsRoute
@@ -135,7 +155,9 @@ export interface FileRoutesByFullPath {
   '/people': typeof AuthenticatedPeopleRoute
   '/relationships': typeof AuthenticatedRelationshipsRoute
   '/research': typeof AuthenticatedResearchRoute
+  '/resume': typeof AuthenticatedResumeRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/chat/$id': typeof AuthenticatedChatIdRoute
   '/document/$id': typeof AuthenticatedDocumentIdRoute
   '/person/$id': typeof AuthenticatedPersonIdRoute
 }
@@ -145,6 +167,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
+  '/achievements': typeof AuthenticatedAchievementsRoute
   '/ask': typeof AuthenticatedAskRoute
   '/career': typeof AuthenticatedCareerRoute
   '/collections': typeof AuthenticatedCollectionsRoute
@@ -154,7 +177,9 @@ export interface FileRoutesByTo {
   '/people': typeof AuthenticatedPeopleRoute
   '/relationships': typeof AuthenticatedRelationshipsRoute
   '/research': typeof AuthenticatedResearchRoute
+  '/resume': typeof AuthenticatedResumeRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/chat/$id': typeof AuthenticatedChatIdRoute
   '/document/$id': typeof AuthenticatedDocumentIdRoute
   '/person/$id': typeof AuthenticatedPersonIdRoute
 }
@@ -166,6 +191,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
+  '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/ask': typeof AuthenticatedAskRoute
   '/_authenticated/career': typeof AuthenticatedCareerRoute
   '/_authenticated/collections': typeof AuthenticatedCollectionsRoute
@@ -175,7 +201,9 @@ export interface FileRoutesById {
   '/_authenticated/people': typeof AuthenticatedPeopleRoute
   '/_authenticated/relationships': typeof AuthenticatedRelationshipsRoute
   '/_authenticated/research': typeof AuthenticatedResearchRoute
+  '/_authenticated/resume': typeof AuthenticatedResumeRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/chat/$id': typeof AuthenticatedChatIdRoute
   '/_authenticated/document/$id': typeof AuthenticatedDocumentIdRoute
   '/_authenticated/person/$id': typeof AuthenticatedPersonIdRoute
 }
@@ -187,6 +215,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/terms'
+    | '/achievements'
     | '/ask'
     | '/career'
     | '/collections'
@@ -196,7 +225,9 @@ export interface FileRouteTypes {
     | '/people'
     | '/relationships'
     | '/research'
+    | '/resume'
     | '/settings'
+    | '/chat/$id'
     | '/document/$id'
     | '/person/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -206,6 +237,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/terms'
+    | '/achievements'
     | '/ask'
     | '/career'
     | '/collections'
@@ -215,7 +247,9 @@ export interface FileRouteTypes {
     | '/people'
     | '/relationships'
     | '/research'
+    | '/resume'
     | '/settings'
+    | '/chat/$id'
     | '/document/$id'
     | '/person/$id'
   id:
@@ -226,6 +260,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reset-password'
     | '/terms'
+    | '/_authenticated/achievements'
     | '/_authenticated/ask'
     | '/_authenticated/career'
     | '/_authenticated/collections'
@@ -235,7 +270,9 @@ export interface FileRouteTypes {
     | '/_authenticated/people'
     | '/_authenticated/relationships'
     | '/_authenticated/research'
+    | '/_authenticated/resume'
     | '/_authenticated/settings'
+    | '/_authenticated/chat/$id'
     | '/_authenticated/document/$id'
     | '/_authenticated/person/$id'
   fileRoutesById: FileRoutesById
@@ -292,6 +329,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/achievements': {
+      id: '/_authenticated/achievements'
+      path: '/achievements'
+      fullPath: '/achievements'
+      preLoaderRoute: typeof AuthenticatedAchievementsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/ask': {
       id: '/_authenticated/ask'
@@ -356,11 +400,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedResearchRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/resume': {
+      id: '/_authenticated/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof AuthenticatedResumeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings': {
       id: '/_authenticated/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/chat/$id': {
+      id: '/_authenticated/chat/$id'
+      path: '/chat/$id'
+      fullPath: '/chat/$id'
+      preLoaderRoute: typeof AuthenticatedChatIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/document/$id': {
@@ -381,6 +439,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAchievementsRoute: typeof AuthenticatedAchievementsRoute
   AuthenticatedAskRoute: typeof AuthenticatedAskRoute
   AuthenticatedCareerRoute: typeof AuthenticatedCareerRoute
   AuthenticatedCollectionsRoute: typeof AuthenticatedCollectionsRoute
@@ -390,12 +449,15 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPeopleRoute: typeof AuthenticatedPeopleRoute
   AuthenticatedRelationshipsRoute: typeof AuthenticatedRelationshipsRoute
   AuthenticatedResearchRoute: typeof AuthenticatedResearchRoute
+  AuthenticatedResumeRoute: typeof AuthenticatedResumeRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedChatIdRoute: typeof AuthenticatedChatIdRoute
   AuthenticatedDocumentIdRoute: typeof AuthenticatedDocumentIdRoute
   AuthenticatedPersonIdRoute: typeof AuthenticatedPersonIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAchievementsRoute: AuthenticatedAchievementsRoute,
   AuthenticatedAskRoute: AuthenticatedAskRoute,
   AuthenticatedCareerRoute: AuthenticatedCareerRoute,
   AuthenticatedCollectionsRoute: AuthenticatedCollectionsRoute,
@@ -405,7 +467,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPeopleRoute: AuthenticatedPeopleRoute,
   AuthenticatedRelationshipsRoute: AuthenticatedRelationshipsRoute,
   AuthenticatedResearchRoute: AuthenticatedResearchRoute,
+  AuthenticatedResumeRoute: AuthenticatedResumeRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedChatIdRoute: AuthenticatedChatIdRoute,
   AuthenticatedDocumentIdRoute: AuthenticatedDocumentIdRoute,
   AuthenticatedPersonIdRoute: AuthenticatedPersonIdRoute,
 }
