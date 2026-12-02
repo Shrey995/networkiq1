@@ -44,6 +44,6 @@ use the editor.
 ## Encryption foundation
 - Use browser Web Crypto for versioned vault envelopes with non-exportable AES-GCM keys derived by PBKDF2-SHA256 and authenticated owner/record binding; passphrases and keys never leave device memory.
 - Persist workspace content and original files only as encrypted vault records with revision-checked saving and readback verification; legacy data is migrated and retired only by its signed-in owner after verified copying.
-- Render private destinations through the shared vault gate and local evidence views; no legacy readable-data endpoint may remain reachable.
+- Render private destinations through leaf wrappers passing a fixed page path to the shared vault gate; outgoing routes must not transiently render incoming views and discard consent state. No legacy readable-data endpoint may remain reachable.
 - Cloud AI is disabled by default, checks account consent on the server and requires explicit per-request evidence approval; it never reads stored archives or persists readable prompts or outputs.
 - Compute insights locally from all decrypted evidence with transparent keyword counts and source links; never infer buying intent, protected traits or automated hiring suitability.
