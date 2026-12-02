@@ -3,7 +3,7 @@
 - [x] Connect browser-encrypted storage for archives, chats and collections; verified owner-driven legacy migration
 - [x] Explicit per-request optional cloud AI consent; no automatic analysis or plaintext persistence
 - [ ] Connect www.networkiq.com — owned by user; waiting on required DNS corrections (connection card declined twice)
-- [ ] Publish checked site — ready for publication; custom domain still requires the owner's DNS corrections
+- [x] Publication requested for checked site at networkiq1.lovable.app; deployment completion not verified
 - [x] Draft LinkedIn post using verified features with a tagged custom-domain link held until activation
 - [ ] Region-specific privacy and AI-use review — blocked on launch countries and qualified legal review; no blanket compliance claims
 - [x] Client encryption foundation and confidentiality/tamper tests
