@@ -40,3 +40,6 @@ use the editor.
 - Saved chats live at /chat/$id (conversation id in the route) and /ask starts a new one; threads reload from the database by URL.
 - Gamification XP/badges are pure functions in src/lib/gamification.ts derived only from real workspace counts; never award unearned progress.
 - Theme mode and accent are browser preferences in localStorage applied to <html> (.dark, data-accent); they are cosmetic, not account data.
+
+## Encryption foundation
+- Use browser Web Crypto for the versioned vault envelopes, with non-exportable AES-GCM keys derived by PBKDF2-SHA256 and authenticated owner/record binding; this avoids server-held keys and detects record substitution. The foundation is not yet integrated into storage; do not claim end-to-end encryption until every plaintext path is migrated and verified.
