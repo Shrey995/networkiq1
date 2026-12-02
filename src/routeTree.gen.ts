@@ -20,8 +20,13 @@ import { Route as AuthenticatedAskRouteImport } from './routes/_authenticated/as
 import { Route as AuthenticatedCareerRouteImport } from './routes/_authenticated/career'
 import { Route as AuthenticatedCollectionsRouteImport } from './routes/_authenticated/collections'
 import { Route as AuthenticatedContentRouteImport } from './routes/_authenticated/content'
+import { Route as AuthenticatedHiresRouteImport } from './routes/_authenticated/hires'
+import { Route as AuthenticatedInteractionsRouteImport } from './routes/_authenticated/interactions'
 import { Route as AuthenticatedKnowledgeRouteImport } from './routes/_authenticated/knowledge'
+import { Route as AuthenticatedLeadsRouteImport } from './routes/_authenticated/leads'
 import { Route as AuthenticatedLearningRouteImport } from './routes/_authenticated/learning'
+import { Route as AuthenticatedPastResumesRouteImport } from './routes/_authenticated/past-resumes'
+import { Route as AuthenticatedPatternsRouteImport } from './routes/_authenticated/patterns'
 import { Route as AuthenticatedPeopleRouteImport } from './routes/_authenticated/people'
 import { Route as AuthenticatedRelationshipsRouteImport } from './routes/_authenticated/relationships'
 import { Route as AuthenticatedResearchRouteImport } from './routes/_authenticated/research'
@@ -87,14 +92,41 @@ const AuthenticatedContentRoute = AuthenticatedContentRouteImport.update({
   path: '/content',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedHiresRoute = AuthenticatedHiresRouteImport.update({
+  id: '/hires',
+  path: '/hires',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedInteractionsRoute =
+  AuthenticatedInteractionsRouteImport.update({
+    id: '/interactions',
+    path: '/interactions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedKnowledgeRoute = AuthenticatedKnowledgeRouteImport.update({
   id: '/knowledge',
   path: '/knowledge',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedLeadsRoute = AuthenticatedLeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedLearningRoute = AuthenticatedLearningRouteImport.update({
   id: '/learning',
   path: '/learning',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPastResumesRoute =
+  AuthenticatedPastResumesRouteImport.update({
+    id: '/past-resumes',
+    path: '/past-resumes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPatternsRoute = AuthenticatedPatternsRouteImport.update({
+  id: '/patterns',
+  path: '/patterns',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedPeopleRoute = AuthenticatedPeopleRouteImport.update({
@@ -150,8 +182,13 @@ export interface FileRoutesByFullPath {
   '/career': typeof AuthenticatedCareerRoute
   '/collections': typeof AuthenticatedCollectionsRoute
   '/content': typeof AuthenticatedContentRoute
+  '/hires': typeof AuthenticatedHiresRoute
+  '/interactions': typeof AuthenticatedInteractionsRoute
   '/knowledge': typeof AuthenticatedKnowledgeRoute
+  '/leads': typeof AuthenticatedLeadsRoute
   '/learning': typeof AuthenticatedLearningRoute
+  '/past-resumes': typeof AuthenticatedPastResumesRoute
+  '/patterns': typeof AuthenticatedPatternsRoute
   '/people': typeof AuthenticatedPeopleRoute
   '/relationships': typeof AuthenticatedRelationshipsRoute
   '/research': typeof AuthenticatedResearchRoute
@@ -172,8 +209,13 @@ export interface FileRoutesByTo {
   '/career': typeof AuthenticatedCareerRoute
   '/collections': typeof AuthenticatedCollectionsRoute
   '/content': typeof AuthenticatedContentRoute
+  '/hires': typeof AuthenticatedHiresRoute
+  '/interactions': typeof AuthenticatedInteractionsRoute
   '/knowledge': typeof AuthenticatedKnowledgeRoute
+  '/leads': typeof AuthenticatedLeadsRoute
   '/learning': typeof AuthenticatedLearningRoute
+  '/past-resumes': typeof AuthenticatedPastResumesRoute
+  '/patterns': typeof AuthenticatedPatternsRoute
   '/people': typeof AuthenticatedPeopleRoute
   '/relationships': typeof AuthenticatedRelationshipsRoute
   '/research': typeof AuthenticatedResearchRoute
@@ -196,8 +238,13 @@ export interface FileRoutesById {
   '/_authenticated/career': typeof AuthenticatedCareerRoute
   '/_authenticated/collections': typeof AuthenticatedCollectionsRoute
   '/_authenticated/content': typeof AuthenticatedContentRoute
+  '/_authenticated/hires': typeof AuthenticatedHiresRoute
+  '/_authenticated/interactions': typeof AuthenticatedInteractionsRoute
   '/_authenticated/knowledge': typeof AuthenticatedKnowledgeRoute
+  '/_authenticated/leads': typeof AuthenticatedLeadsRoute
   '/_authenticated/learning': typeof AuthenticatedLearningRoute
+  '/_authenticated/past-resumes': typeof AuthenticatedPastResumesRoute
+  '/_authenticated/patterns': typeof AuthenticatedPatternsRoute
   '/_authenticated/people': typeof AuthenticatedPeopleRoute
   '/_authenticated/relationships': typeof AuthenticatedRelationshipsRoute
   '/_authenticated/research': typeof AuthenticatedResearchRoute
@@ -220,8 +267,13 @@ export interface FileRouteTypes {
     | '/career'
     | '/collections'
     | '/content'
+    | '/hires'
+    | '/interactions'
     | '/knowledge'
+    | '/leads'
     | '/learning'
+    | '/past-resumes'
+    | '/patterns'
     | '/people'
     | '/relationships'
     | '/research'
@@ -242,8 +294,13 @@ export interface FileRouteTypes {
     | '/career'
     | '/collections'
     | '/content'
+    | '/hires'
+    | '/interactions'
     | '/knowledge'
+    | '/leads'
     | '/learning'
+    | '/past-resumes'
+    | '/patterns'
     | '/people'
     | '/relationships'
     | '/research'
@@ -265,8 +322,13 @@ export interface FileRouteTypes {
     | '/_authenticated/career'
     | '/_authenticated/collections'
     | '/_authenticated/content'
+    | '/_authenticated/hires'
+    | '/_authenticated/interactions'
     | '/_authenticated/knowledge'
+    | '/_authenticated/leads'
     | '/_authenticated/learning'
+    | '/_authenticated/past-resumes'
+    | '/_authenticated/patterns'
     | '/_authenticated/people'
     | '/_authenticated/relationships'
     | '/_authenticated/research'
@@ -365,6 +427,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedContentRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/hires': {
+      id: '/_authenticated/hires'
+      path: '/hires'
+      fullPath: '/hires'
+      preLoaderRoute: typeof AuthenticatedHiresRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/interactions': {
+      id: '/_authenticated/interactions'
+      path: '/interactions'
+      fullPath: '/interactions'
+      preLoaderRoute: typeof AuthenticatedInteractionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/knowledge': {
       id: '/_authenticated/knowledge'
       path: '/knowledge'
@@ -372,11 +448,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedKnowledgeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/leads': {
+      id: '/_authenticated/leads'
+      path: '/leads'
+      fullPath: '/leads'
+      preLoaderRoute: typeof AuthenticatedLeadsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/learning': {
       id: '/_authenticated/learning'
       path: '/learning'
       fullPath: '/learning'
       preLoaderRoute: typeof AuthenticatedLearningRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/past-resumes': {
+      id: '/_authenticated/past-resumes'
+      path: '/past-resumes'
+      fullPath: '/past-resumes'
+      preLoaderRoute: typeof AuthenticatedPastResumesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/patterns': {
+      id: '/_authenticated/patterns'
+      path: '/patterns'
+      fullPath: '/patterns'
+      preLoaderRoute: typeof AuthenticatedPatternsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/people': {
@@ -444,8 +541,13 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCareerRoute: typeof AuthenticatedCareerRoute
   AuthenticatedCollectionsRoute: typeof AuthenticatedCollectionsRoute
   AuthenticatedContentRoute: typeof AuthenticatedContentRoute
+  AuthenticatedHiresRoute: typeof AuthenticatedHiresRoute
+  AuthenticatedInteractionsRoute: typeof AuthenticatedInteractionsRoute
   AuthenticatedKnowledgeRoute: typeof AuthenticatedKnowledgeRoute
+  AuthenticatedLeadsRoute: typeof AuthenticatedLeadsRoute
   AuthenticatedLearningRoute: typeof AuthenticatedLearningRoute
+  AuthenticatedPastResumesRoute: typeof AuthenticatedPastResumesRoute
+  AuthenticatedPatternsRoute: typeof AuthenticatedPatternsRoute
   AuthenticatedPeopleRoute: typeof AuthenticatedPeopleRoute
   AuthenticatedRelationshipsRoute: typeof AuthenticatedRelationshipsRoute
   AuthenticatedResearchRoute: typeof AuthenticatedResearchRoute
@@ -462,8 +564,13 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCareerRoute: AuthenticatedCareerRoute,
   AuthenticatedCollectionsRoute: AuthenticatedCollectionsRoute,
   AuthenticatedContentRoute: AuthenticatedContentRoute,
+  AuthenticatedHiresRoute: AuthenticatedHiresRoute,
+  AuthenticatedInteractionsRoute: AuthenticatedInteractionsRoute,
   AuthenticatedKnowledgeRoute: AuthenticatedKnowledgeRoute,
+  AuthenticatedLeadsRoute: AuthenticatedLeadsRoute,
   AuthenticatedLearningRoute: AuthenticatedLearningRoute,
+  AuthenticatedPastResumesRoute: AuthenticatedPastResumesRoute,
+  AuthenticatedPatternsRoute: AuthenticatedPatternsRoute,
   AuthenticatedPeopleRoute: AuthenticatedPeopleRoute,
   AuthenticatedRelationshipsRoute: AuthenticatedRelationshipsRoute,
   AuthenticatedResearchRoute: AuthenticatedResearchRoute,

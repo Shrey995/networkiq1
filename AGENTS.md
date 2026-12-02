@@ -42,4 +42,8 @@ use the editor.
 - Theme mode and accent are browser preferences in localStorage applied to <html> (.dark, data-accent); they are cosmetic, not account data.
 
 ## Encryption foundation
-- Use browser Web Crypto for the versioned vault envelopes, with non-exportable AES-GCM keys derived by PBKDF2-SHA256 and authenticated owner/record binding; this avoids server-held keys and detects record substitution. The foundation is not yet integrated into storage; do not claim end-to-end encryption until every plaintext path is migrated and verified.
+- Use browser Web Crypto for versioned vault envelopes with non-exportable AES-GCM keys derived by PBKDF2-SHA256 and authenticated owner/record binding; passphrases and keys never leave device memory.
+- Persist workspace content and original files only as encrypted vault records with revision-checked saving and readback verification; legacy data is migrated and retired only by its signed-in owner after verified copying.
+- Render private destinations through the shared vault gate and local evidence views; no legacy readable-data endpoint may remain reachable.
+- Cloud AI is disabled by default, checks account consent on the server and requires explicit per-request evidence approval; it never reads stored archives or persists readable prompts or outputs.
+- Compute insights locally from all decrypted evidence with transparent keyword counts and source links; never infer buying intent, protected traits or automated hiring suitability.

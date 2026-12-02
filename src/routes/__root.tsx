@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from '@/components/networkiq/auth-context';
 import { Toaster } from '@/components/ui/sonner';
+import { VaultProvider } from '@/components/networkiq/vault/context';
 
 function NotFoundComponent() {
   return (
@@ -126,7 +127,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AuthProvider><Outlet /><Toaster /></AuthProvider>
+      <AuthProvider><VaultProvider><Outlet /><Toaster /></VaultProvider></AuthProvider>
     </QueryClientProvider>
   );
 }

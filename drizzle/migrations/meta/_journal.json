@@ -8,6 +8,20 @@
       "when": 1795975205922,
       "tag": "0000_networkiq_private_repository",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796183893983,
+      "tag": "0001_encrypted_vault_storage",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796183950851,
+      "tag": "0002_vault_consent_and_plaintext_write_retirement",
+      "breakpoints": true
     }
   ]
 }

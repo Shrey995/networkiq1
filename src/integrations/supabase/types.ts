@@ -23,6 +23,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           companies?: string[]
           created_at?: string
@@ -56,16 +57,17 @@ export type Database = {
           created_at: string
           id: string
           role: string
-          sources: Json
+          sources: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
           created_at?: string
           id?: string
           role: string
-          sources?: Json
+          sources?: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -74,7 +76,7 @@ export type Database = {
           created_at?: string
           id?: string
           role?: string
-          sources?: Json
+          sources?: NonNullable<Json>
           user_id?: string
         }
         Relationships: [
@@ -102,6 +104,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           created_at?: string
@@ -148,6 +151,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -183,13 +187,14 @@ export type Database = {
           import_id: string
           location: string
           name: string
-          raw: Json
+          raw: NonNullable<Json>
           role: string
           source_file: string
           topics: string[]
           url: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company?: string
           connected_at?: string | null
@@ -200,7 +205,7 @@ export type Database = {
           import_id: string
           location?: string
           name: string
-          raw: Json
+          raw: NonNullable<Json>
           role?: string
           source_file: string
           topics?: string[]
@@ -217,7 +222,7 @@ export type Database = {
           import_id?: string
           location?: string
           name?: string
-          raw?: Json
+          raw?: NonNullable<Json>
           role?: string
           source_file?: string
           topics?: string[]
@@ -248,6 +253,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -280,6 +286,7 @@ export type Database = {
           position: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -325,12 +332,13 @@ export type Database = {
           kind: string
           occurred_at: string | null
           person: string
-          raw: Json
+          raw: NonNullable<Json>
           source_file: string
           title: string
           topics: string[]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           content_hash: string
@@ -340,7 +348,7 @@ export type Database = {
           kind: string
           occurred_at?: string | null
           person?: string
-          raw: Json
+          raw: NonNullable<Json>
           source_file: string
           title: string
           topics?: string[]
@@ -355,7 +363,7 @@ export type Database = {
           kind?: string
           occurred_at?: string | null
           person?: string
-          raw?: Json
+          raw?: NonNullable<Json>
           source_file?: string
           title?: string
           topics?: string[]
@@ -388,6 +396,7 @@ export type Database = {
           subject: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           evidence: string
           id?: string
@@ -426,16 +435,17 @@ export type Database = {
       import_files: {
         Row: {
           dataset: string
-          errors: Json
+          errors: NonNullable<Json>
           id: string
           import_id: string
           name: string
           record_count: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           dataset: string
-          errors?: Json
+          errors?: NonNullable<Json>
           id?: string
           import_id: string
           name: string
@@ -444,7 +454,7 @@ export type Database = {
         }
         Update: {
           dataset?: string
-          errors?: Json
+          errors?: NonNullable<Json>
           id?: string
           import_id?: string
           name?: string
@@ -477,9 +487,10 @@ export type Database = {
           name: string
           status: string
           storage_path: string
-          summary: Json
+          summary: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_hash: string
           created_at?: string
@@ -488,7 +499,7 @@ export type Database = {
           name: string
           status?: string
           storage_path: string
-          summary?: Json
+          summary?: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -499,7 +510,7 @@ export type Database = {
           name?: string
           status?: string
           storage_path?: string
-          summary?: Json
+          summary?: NonNullable<Json>
           user_id?: string
         }
         Relationships: [
@@ -524,6 +535,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cursor?: number
@@ -568,19 +580,67 @@ export type Database = {
           created_at: string
           id: string
           name: string
-          preferences: Json
+          preferences: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
           name?: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
         }
         Update: {
           created_at?: string
           id?: string
           name?: string
-          preferences?: Json
+          preferences?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      vault_records: {
+        Row: {
+          envelope: NonNullable<Json>
+          record_id: string
+          revision: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          envelope: NonNullable<Json>
+          record_id: string
+          revision?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          envelope?: NonNullable<Json>
+          record_id?: string
+          revision?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      vault_settings: {
+        Row: {
+          cloud_ai_enabled: boolean
+          created_at: string
+          salt: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cloud_ai_enabled?: boolean
+          created_at?: string
+          salt: string
+          user_id: string
+        }
+        Update: {
+          cloud_ai_enabled?: boolean
+          created_at?: string
+          salt?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -607,7 +667,15 @@ export type Database = {
           topics: string[]
         }[]
       }
-      networkiq_stats: { Args: never; Returns: Json }
+      networkiq_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      retire_legacy_workspace: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      save_vault_record: {
+        Args: { p_envelope: Json; p_record_id: string; p_revision: number }
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never

@@ -1,10 +1,13 @@
 # NetworkIQ
 ## Privacy-first expansion
-- [ ] User-only encrypted storage, chats, exports and archive migration — blocked on device-only versus consent-based cloud AI choice; do not erase existing data
+- [ ] Connect browser-encrypted storage for archives, chats and collections; verified owner-driven legacy migration
+- [ ] Explicit per-request optional cloud AI consent; no automatic analysis or plaintext persistence
+- [ ] Connect www.networkiq.com — waiting on user completing the domain connection card (declined)
+- [ ] Publish checked site; custom-domain LinkedIn post — waiting on domain setup
 - [ ] Region-specific privacy and AI-use review — blocked on launch countries and qualified legal review; no blanket compliance claims
 - [ ] Client encryption foundation and confidentiality/tamper tests
-- [ ] Evidence-linked historical resumes, interaction timeline, pattern detection, lead research and potential-hire research — blocked on encrypted data architecture; no automated hiring decisions or sensitive-trait inference
-- [ ] Additional insight: evidence coverage and uncertainty indicators — blocked on encrypted data architecture
+- [ ] Evidence-linked historical resumes, interaction timeline, pattern detection, lead research and potential-hire research; no automated hiring decisions or sensitive-trait inference
+- [ ] Additional insight: evidence coverage and uncertainty indicators
 
 - [x] Fix missing destination routes and validate navigation/search contracts
 - [x] Wipe existing data for a fresh start

@@ -1,6 +1,7 @@
 /**
- * Browser-only encryption foundation. NOT wired into persistence yet.
- * Callers must never upload a passphrase, key, or decrypted payload.
+ * Browser-only encryption for vault persistence.
+ * Callers must never upload a passphrase or key. Readable evidence may leave
+ * the device only through the separately approved optional cloud AI flow.
  * The owner/record binding prevents swapping encrypted records across users.
  */
 export interface VaultEnvelope {
