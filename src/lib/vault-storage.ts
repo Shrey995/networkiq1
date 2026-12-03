@@ -1,7 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import { openVaultBytes, sealVaultBytes, type VaultEnvelope } from './vault-crypto';
 import { envelopeSchema, workspaceSchema, type VaultWorkspace } from './vault-model';
-import type { Json } from '@/integrations/supabase/types';
 
 export async function readEncryptedRecord(id:string){
   const r=await supabase.from('vault_records').select('envelope,revision').eq('record_id',id).maybeSingle();
@@ -21,11 +20,13 @@ export async function saveWorkspace(workspace:VaultWorkspace,key:CryptoKey,owner
   return saveEncryptedBytes('workspace',new TextEncoder().encode(JSON.stringify(workspaceSchema.parse(workspace))),key,owner,revision);
 }
 export async function openWorkspace(envelope:VaultEnvelope,key:CryptoKey,owner:string){return workspaceSchema.parse(JSON.parse(new TextDecoder().decode(await openVaultBytes(envelope,key,owner,'workspace'))));}
-export function downloadBytes(name:string,bytes:Uint8Array<ArrayBuffer>|string,mime:string){
-  const blob=new Blob([bytes],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-export async function exportEncryptedVault(salt:string){
-  const records:{record_id:string;envelope:Json;revision:number}[]=[];
-  for(let offset=0;;offset+=500){const r=await supabase.from('vault_records').select('record_id,envelope,revision').order('record_id').range(offset,offset+499);if(r.error)throw new Error('Encrypted export failed.');records.push(...r.data);if(r.data.length<500)break;}
-  downloadBytes('networkiq-encrypted-backup.json',JSON.stringify({format:'networkiq-vault',version:1,salt,records}),'application/json');
+export async function initializeWorkspace(workspace:VaultWorkspace,key:CryptoKey,owner:string,salt:string){
+  const bytes=new TextEncoder().encode(JSON.stringify(workspaceSchema.parse(workspace)));
+  const envelope=await sealVaultBytes(bytes,key,owner,'workspace');
+  const r=await supabase.rpc('initialize_encrypted_vault',{p_salt:salt,p_envelope:{...envelope}});
+  if(r.error)throw new Error('Could not create your vault. Refresh to check whether creation completed before retrying.');
+  const stored=await readEncryptedRecord('workspace');
+  if(!stored)throw new Error('Vault creation could not be verified. Refresh before trying again.');
+  await openWorkspace(stored.envelope,key,owner);
+  return stored.revision;
 }

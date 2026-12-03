@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
 import { Route as AuthenticatedAskRouteImport } from './routes/_authenticated/ask'
@@ -28,6 +30,7 @@ import { Route as AuthenticatedLearningRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedPastResumesRouteImport } from './routes/_authenticated/past-resumes'
 import { Route as AuthenticatedPatternsRouteImport } from './routes/_authenticated/patterns'
 import { Route as AuthenticatedPeopleRouteImport } from './routes/_authenticated/people'
+import { Route as AuthenticatedPlansRouteImport } from './routes/_authenticated/plans'
 import { Route as AuthenticatedRelationshipsRouteImport } from './routes/_authenticated/relationships'
 import { Route as AuthenticatedResearchRouteImport } from './routes/_authenticated/research'
 import { Route as AuthenticatedResumeRouteImport } from './routes/_authenticated/resume'
@@ -35,6 +38,7 @@ import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedChatIdRouteImport } from './routes/_authenticated/chat/$id'
 import { Route as AuthenticatedDocumentIdRouteImport } from './routes/_authenticated/document.$id'
 import { Route as AuthenticatedPersonIdRouteImport } from './routes/_authenticated/person.$id'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 
@@ -57,9 +61,19 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RefundsRoute = RefundsRouteImport.update({
+  id: '/refunds',
+  path: '/refunds',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafetyRoute = SafetyRouteImport.update({
+  id: '/safety',
+  path: '/safety',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -136,6 +150,11 @@ const AuthenticatedPeopleRoute = AuthenticatedPeopleRouteImport.update({
   path: '/people',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPlansRoute = AuthenticatedPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRelationshipsRoute =
   AuthenticatedRelationshipsRouteImport.update({
     id: '/relationships',
@@ -172,6 +191,12 @@ const AuthenticatedPersonIdRoute = AuthenticatedPersonIdRouteImport.update({
   path: '/person/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -187,7 +212,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/safety': typeof SafetyRoute
   '/terms': typeof TermsRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/ask': typeof AuthenticatedAskRoute
@@ -202,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/past-resumes': typeof AuthenticatedPastResumesRoute
   '/patterns': typeof AuthenticatedPatternsRoute
   '/people': typeof AuthenticatedPeopleRoute
+  '/plans': typeof AuthenticatedPlansRoute
   '/relationships': typeof AuthenticatedRelationshipsRoute
   '/research': typeof AuthenticatedResearchRoute
   '/resume': typeof AuthenticatedResumeRoute
@@ -209,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/chat/$id': typeof AuthenticatedChatIdRoute
   '/document/$id': typeof AuthenticatedDocumentIdRoute
   '/person/$id': typeof AuthenticatedPersonIdRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -216,7 +245,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/safety': typeof SafetyRoute
   '/terms': typeof TermsRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/ask': typeof AuthenticatedAskRoute
@@ -231,6 +262,7 @@ export interface FileRoutesByTo {
   '/past-resumes': typeof AuthenticatedPastResumesRoute
   '/patterns': typeof AuthenticatedPatternsRoute
   '/people': typeof AuthenticatedPeopleRoute
+  '/plans': typeof AuthenticatedPlansRoute
   '/relationships': typeof AuthenticatedRelationshipsRoute
   '/research': typeof AuthenticatedResearchRoute
   '/resume': typeof AuthenticatedResumeRoute
@@ -238,6 +270,7 @@ export interface FileRoutesByTo {
   '/chat/$id': typeof AuthenticatedChatIdRoute
   '/document/$id': typeof AuthenticatedDocumentIdRoute
   '/person/$id': typeof AuthenticatedPersonIdRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -247,7 +280,9 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/safety': typeof SafetyRoute
   '/terms': typeof TermsRoute
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/ask': typeof AuthenticatedAskRoute
@@ -262,6 +297,7 @@ export interface FileRoutesById {
   '/_authenticated/past-resumes': typeof AuthenticatedPastResumesRoute
   '/_authenticated/patterns': typeof AuthenticatedPatternsRoute
   '/_authenticated/people': typeof AuthenticatedPeopleRoute
+  '/_authenticated/plans': typeof AuthenticatedPlansRoute
   '/_authenticated/relationships': typeof AuthenticatedRelationshipsRoute
   '/_authenticated/research': typeof AuthenticatedResearchRoute
   '/_authenticated/resume': typeof AuthenticatedResumeRoute
@@ -269,6 +305,7 @@ export interface FileRoutesById {
   '/_authenticated/chat/$id': typeof AuthenticatedChatIdRoute
   '/_authenticated/document/$id': typeof AuthenticatedDocumentIdRoute
   '/_authenticated/person/$id': typeof AuthenticatedPersonIdRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -278,7 +315,9 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/privacy'
+    | '/refunds'
     | '/reset-password'
+    | '/safety'
     | '/terms'
     | '/achievements'
     | '/ask'
@@ -293,6 +332,7 @@ export interface FileRouteTypes {
     | '/past-resumes'
     | '/patterns'
     | '/people'
+    | '/plans'
     | '/relationships'
     | '/research'
     | '/resume'
@@ -300,6 +340,7 @@ export interface FileRouteTypes {
     | '/chat/$id'
     | '/document/$id'
     | '/person/$id'
+    | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -307,7 +348,9 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/privacy'
+    | '/refunds'
     | '/reset-password'
+    | '/safety'
     | '/terms'
     | '/achievements'
     | '/ask'
@@ -322,6 +365,7 @@ export interface FileRouteTypes {
     | '/past-resumes'
     | '/patterns'
     | '/people'
+    | '/plans'
     | '/relationships'
     | '/research'
     | '/resume'
@@ -329,6 +373,7 @@ export interface FileRouteTypes {
     | '/chat/$id'
     | '/document/$id'
     | '/person/$id'
+    | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   id:
@@ -337,7 +382,9 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/privacy'
+    | '/refunds'
     | '/reset-password'
+    | '/safety'
     | '/terms'
     | '/_authenticated/achievements'
     | '/_authenticated/ask'
@@ -352,6 +399,7 @@ export interface FileRouteTypes {
     | '/_authenticated/past-resumes'
     | '/_authenticated/patterns'
     | '/_authenticated/people'
+    | '/_authenticated/plans'
     | '/_authenticated/relationships'
     | '/_authenticated/research'
     | '/_authenticated/resume'
@@ -359,6 +407,7 @@ export interface FileRouteTypes {
     | '/_authenticated/chat/$id'
     | '/_authenticated/document/$id'
     | '/_authenticated/person/$id'
+    | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   fileRoutesById: FileRoutesById
@@ -368,8 +417,11 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   PrivacyRoute: typeof PrivacyRoute
+  RefundsRoute: typeof RefundsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SafetyRoute: typeof SafetyRoute
   TermsRoute: typeof TermsRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
 }
@@ -404,11 +456,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/refunds': {
+      id: '/refunds'
+      path: '/refunds'
+      fullPath: '/refunds'
+      preLoaderRoute: typeof RefundsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety': {
+      id: '/safety'
+      path: '/safety'
+      fullPath: '/safety'
+      preLoaderRoute: typeof SafetyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -509,6 +575,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPeopleRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/plans': {
+      id: '/_authenticated/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof AuthenticatedPlansRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/relationships': {
       id: '/_authenticated/relationships'
       path: '/relationships'
@@ -558,6 +631,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPersonIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -589,6 +669,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPastResumesRoute: typeof AuthenticatedPastResumesRoute
   AuthenticatedPatternsRoute: typeof AuthenticatedPatternsRoute
   AuthenticatedPeopleRoute: typeof AuthenticatedPeopleRoute
+  AuthenticatedPlansRoute: typeof AuthenticatedPlansRoute
   AuthenticatedRelationshipsRoute: typeof AuthenticatedRelationshipsRoute
   AuthenticatedResearchRoute: typeof AuthenticatedResearchRoute
   AuthenticatedResumeRoute: typeof AuthenticatedResumeRoute
@@ -612,6 +693,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPastResumesRoute: AuthenticatedPastResumesRoute,
   AuthenticatedPatternsRoute: AuthenticatedPatternsRoute,
   AuthenticatedPeopleRoute: AuthenticatedPeopleRoute,
+  AuthenticatedPlansRoute: AuthenticatedPlansRoute,
   AuthenticatedRelationshipsRoute: AuthenticatedRelationshipsRoute,
   AuthenticatedResearchRoute: AuthenticatedResearchRoute,
   AuthenticatedResumeRoute: AuthenticatedResumeRoute,
@@ -629,8 +711,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   PrivacyRoute: PrivacyRoute,
+  RefundsRoute: RefundsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SafetyRoute: SafetyRoute,
   TermsRoute: TermsRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
 }

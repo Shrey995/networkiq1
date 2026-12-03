@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_request_limits: {
+        Row: {
+          day: string
+          requests: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          day?: string
+          requests?: number
+          user_id: string
+        }
+        Update: {
+          day?: string
+          requests?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       career_goals: {
         Row: {
           companies: string[]
@@ -597,6 +616,58 @@ export type Database = {
         }
         Relationships: []
       }
+      subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean
+          created_at: string
+          current_period_end: string | null
+          current_period_start: string | null
+          environment: string
+          event_at: string
+          id: string
+          paddle_customer_id: string
+          paddle_subscription_id: string
+          price_id: string
+          product_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment: string
+          event_at: string
+          id?: string
+          paddle_customer_id: string
+          paddle_subscription_id: string
+          price_id: string
+          product_id: string
+          status: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          event_at?: string
+          id?: string
+          paddle_customer_id?: string
+          paddle_subscription_id?: string
+          price_id?: string
+          product_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       vault_records: {
         Row: {
           envelope: NonNullable<Json>
@@ -644,12 +715,55 @@ export type Database = {
         }
         Relationships: []
       }
+      workspace_trials: {
+        Row: {
+          ends_at: string
+          started_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ends_at?: string
+          started_at?: string
+          user_id: string
+        }
+        Update: {
+          ends_at?: string
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      apply_subscription_event: {
+        Args: {
+          p_cancel: boolean
+          p_customer_id: string
+          p_end: string
+          p_environment: string
+          p_event_at: string
+          p_price_id: string
+          p_product_id: string
+          p_start: string
+          p_status: string
+          p_subscription_id: string
+          p_user_id: string
+        }
+        Returns: undefined
+      }
       claim_networkiq_job: { Args: { job_id: string }; Returns: boolean }
+      erase_encrypted_workspace: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      initialize_encrypted_vault: {
+        Args: { p_envelope: Json; p_salt: string }
+        Returns: number
+      }
       networkiq_search: {
         Args: {
           kind_filter?: string
@@ -668,6 +782,10 @@ export type Database = {
         }[]
       }
       networkiq_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      reserve_cloud_request: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       retire_legacy_workspace: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -676,6 +794,11 @@ export type Database = {
         Args: { p_envelope: Json; p_record_id: string; p_revision: number }
         Returns: number
       }
+      start_workspace_trial: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      workspace_access: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

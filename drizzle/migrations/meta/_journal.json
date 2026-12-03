@@ -22,6 +22,20 @@
       "when": 1796183950851,
       "tag": "0002_vault_consent_and_plaintext_write_retirement",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796259334280,
+      "tag": "0003_vault_atomic_setup_and_subscription_trials",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796259466786,
+      "tag": "0004_verified_subscription_event_updates",
+      "breakpoints": true
     }
   ]
 }
