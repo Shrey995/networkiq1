@@ -6,9 +6,9 @@ export const evidenceSchema = z.object({id:z.string(),kind:z.string(),title:z.st
 export type Evidence = z.infer<typeof evidenceSchema>;
 const sourceSchema=z.object({id:z.string(),title:z.string(),type:z.string(),file:z.string()});
 const chatSchema=z.object({id:z.string(),title:z.string(),date:z.string(),messages:z.array(z.object({id:z.string(),role:z.enum(['user','assistant']),content:z.string(),sources:z.array(sourceSchema)}))});
-export const workspaceSchema=z.object({version:z.literal(1),records:z.array(evidenceSchema),chats:z.array(chatSchema),collections:z.array(z.object({id:z.string(),name:z.string(),description:z.string(),items:z.array(z.string())})),archives:z.array(z.object({id:z.string(),name:z.string(),mime:z.string(),date:z.string()})),resumes:z.array(z.object({id:z.string(),title:z.string(),content:z.string(),date:z.string()})),legacyMigrated:z.boolean().default(false),legacy:z.record(z.string(),z.unknown()).default({})});
+export const workspaceSchema=z.object({version:z.literal(1),records:z.array(evidenceSchema),chats:z.array(chatSchema),collections:z.array(z.object({id:z.string(),name:z.string(),description:z.string(),items:z.array(z.string())})),archives:z.array(z.object({id:z.string(),name:z.string(),mime:z.string(),date:z.string(),parts:z.number().int().positive().default(1)})),recordSets:z.array(z.string()).default([]),resumes:z.array(z.object({id:z.string(),title:z.string(),content:z.string(),date:z.string()})),legacyMigrated:z.boolean().default(false),legacy:z.record(z.string(),z.unknown()).default({})});
 export type VaultWorkspace=z.infer<typeof workspaceSchema>;
-export const emptyVault = ():VaultWorkspace=>({version:1,records:[],chats:[],collections:[],archives:[],resumes:[],legacyMigrated:false,legacy:{}});
+export const emptyVault = ():VaultWorkspace=>({version:1,records:[],chats:[],collections:[],archives:[],recordSets:[],resumes:[],legacyMigrated:false,legacy:{}});
 export function fromParsed(record:ParsedRecord):Evidence {
   return {id:crypto.randomUUID(),kind:record.kind,title:record.name||record.content.split('\n')[0]?.slice(0,120)||record.kind,content:record.content,person:record.person,company:record.company,role:record.role,date:record.date,topics:record.topics,file:record.source_file,url:record.url};
 }
