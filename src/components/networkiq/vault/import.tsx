@@ -5,13 +5,10 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { parseArchive } from "@/lib/archive-parser";
-import { fromParsed, resumeEvidence } from "@/lib/vault-model";
+import { fromParsed, newRecords, resumeEvidence } from "@/lib/vault-model";
 import { useVault } from "./context";
 
 const MAX_BYTES = 25 * 1024 * 1024;
-
-const HARMLESS = /Unable to auto-detect delimiting character/i;
-const ROW_ERROR = /\.csv: (Too many fields|Too few fields|Trailing quote on quoted field|Quoted field unterminated)/i;
 
 async function readPdf(bytes: Uint8Array) {
   const pdfjs = await import("pdfjs-dist");
@@ -30,21 +27,6 @@ async function readPdf(bytes: Uint8Array) {
   } finally {
     await task.destroy();
   }
-}
-
-function describeError(err: unknown) {
-  if (typeof err === "string") return err;
-  if (err instanceof Error) return err.message;
-  return JSON.stringify(err);
-}
-
-function summarizeFiles(messages: string[]) {
-  const counts = new Map<string, number>();
-  for (const message of messages) {
-    const file = message.split(": ")[0];
-    counts.set(file, (counts.get(file) ?? 0) + 1);
-  }
-  return [...counts].map(([file, count]) => `${file} (${count})`).join("\n");
 }
 
 export function VaultImport({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -75,28 +57,21 @@ export function VaultImport({ open, onOpenChange }: { open: boolean; onOpenChang
         records = [resumeEvidence(file.name, content)];
       } else {
         const parsed = parseArchive(bytes, file.name);
-        const messages = (parsed.errors as unknown[]).map(describeError);
-        if (messages.length) console.warn("Archive parse messages:", messages);
-
-        const rowErrors = messages.filter((m) => ROW_ERROR.test(m));
-        const blocking = messages.filter((m) => !HARMLESS.test(m) && !ROW_ERROR.test(m));
-        if (blocking.length) {
-          throw new Error(`${blocking.length} archive error(s), nothing was saved: ${blocking.join("; ")}`);
-        }
-
+        const problems = [...parsed.errors, ...parsed.warnings];
         if (
-          rowErrors.length &&
+          problems.length &&
           !window.confirm(
-            `${rowErrors.length} CSV row error(s) in:\n${summarizeFiles(rowErrors)}\n\nSome records may be missing, merged or cut off. Import anyway?`,
+            `${parsed.records.length} records are readable. ${parsed.errors.length} file(s) will be skipped.\n\n${problems.slice(0, 12).join("\n")}${problems.length > 12 ? `\n…and ${problems.length - 12} more` : ""}\n\nImport the readable records?`,
           )
         ) {
           return;
         }
-
         records = parsed.records.map(fromParsed);
       }
 
       if (!records.length) throw new Error("No supported records found in this file.");
+      records = newRecords(v.data?.records ?? [], records);
+      if (!records.length) throw new Error("Everything in this file is already in your vault.");
 
       setStatus("Encrypting and verifying saved data…");
       await v.importArchive(bytes, file.name, file.type || "application/octet-stream", records);
