@@ -10,6 +10,9 @@ import { useVault } from "./context";
 
 const MAX_BYTES = 25 * 1024 * 1024;
 
+const HARMLESS = /Unable to auto-detect delimiting character/i;
+const NEEDS_CONFIRM = /SearchQueries\.csv: Too many fields/i;
+
 async function readPdf(bytes: Uint8Array) {
   const pdfjs = await import("pdfjs-dist");
   const worker = await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
@@ -63,11 +66,24 @@ export function VaultImport({ open, onOpenChange }: { open: boolean; onOpenChang
         records = [resumeEvidence(file.name, content)];
       } else {
         const parsed = parseArchive(bytes, file.name);
-        if (parsed.errors.length) {
-          console.error("Archive parse errors:", parsed.errors);
-          const details = (parsed.errors as unknown[]).slice(0, 5).map(describeError).join("; ");
-          throw new Error(`${parsed.errors.length} archive error(s), nothing was saved: ${details}`);
+        const messages = (parsed.errors as unknown[]).map(describeError);
+        if (messages.length) console.warn("Archive parse messages:", messages);
+
+        const blocking = messages.filter((m) => !HARMLESS.test(m) && !NEEDS_CONFIRM.test(m));
+        if (blocking.length) {
+          throw new Error(`${blocking.length} archive error(s), nothing was saved: ${blocking.join("; ")}`);
         }
+
+        const risky = messages.filter((m) => NEEDS_CONFIRM.test(m)).length;
+        if (
+          risky &&
+          !window.confirm(
+            `SearchQueries.csv has ${risky} malformed row warning(s). Some search history may be cut off or missing. Import anyway?`,
+          )
+        ) {
+          return;
+        }
+
         records = parsed.records.map(fromParsed);
       }
 
@@ -81,7 +97,7 @@ export function VaultImport({ open, onOpenChange }: { open: boolean; onOpenChang
       console.error("Import failed:", e);
       const message = e instanceof Error ? e.message : "Import failed.";
       setError(message);
-      toast.error(message);
+      toast.error("Import failed. See details in the dialog.");
     } finally {
       setBusy(false);
       setStatus("");
