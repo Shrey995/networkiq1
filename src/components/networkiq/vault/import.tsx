@@ -11,7 +11,7 @@ import { useVault } from "./context";
 const MAX_BYTES = 25 * 1024 * 1024;
 
 const HARMLESS = /Unable to auto-detect delimiting character/i;
-const NEEDS_CONFIRM = /SearchQueries\.csv: Too many fields/i;
+const ROW_ERROR = /\.csv: (Too many fields|Too few fields|Trailing quote on quoted field|Quoted field unterminated)/i;
 
 async function readPdf(bytes: Uint8Array) {
   const pdfjs = await import("pdfjs-dist");
@@ -36,6 +36,15 @@ function describeError(err: unknown) {
   if (typeof err === "string") return err;
   if (err instanceof Error) return err.message;
   return JSON.stringify(err);
+}
+
+function summarizeFiles(messages: string[]) {
+  const counts = new Map<string, number>();
+  for (const message of messages) {
+    const file = message.split(": ")[0];
+    counts.set(file, (counts.get(file) ?? 0) + 1);
+  }
+  return [...counts].map(([file, count]) => `${file} (${count})`).join("\n");
 }
 
 export function VaultImport({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -69,16 +78,16 @@ export function VaultImport({ open, onOpenChange }: { open: boolean; onOpenChang
         const messages = (parsed.errors as unknown[]).map(describeError);
         if (messages.length) console.warn("Archive parse messages:", messages);
 
-        const blocking = messages.filter((m) => !HARMLESS.test(m) && !NEEDS_CONFIRM.test(m));
+        const rowErrors = messages.filter((m) => ROW_ERROR.test(m));
+        const blocking = messages.filter((m) => !HARMLESS.test(m) && !ROW_ERROR.test(m));
         if (blocking.length) {
           throw new Error(`${blocking.length} archive error(s), nothing was saved: ${blocking.join("; ")}`);
         }
 
-        const risky = messages.filter((m) => NEEDS_CONFIRM.test(m)).length;
         if (
-          risky &&
+          rowErrors.length &&
           !window.confirm(
-            `SearchQueries.csv has ${risky} malformed row warning(s). Some search history may be cut off or missing. Import anyway?`,
+            `${rowErrors.length} CSV row error(s) in:\n${summarizeFiles(rowErrors)}\n\nSome records may be missing, merged or cut off. Import anyway?`,
           )
         ) {
           return;
