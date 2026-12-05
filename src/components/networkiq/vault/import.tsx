@@ -29,6 +29,12 @@ async function readPdf(bytes: Uint8Array) {
   }
 }
 
+function describeError(err: unknown) {
+  if (typeof err === "string") return err;
+  if (err instanceof Error) return err.message;
+  return JSON.stringify(err);
+}
+
 export function VaultImport({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const v = useVault();
   const [busy, setBusy] = useState(false);
@@ -59,7 +65,8 @@ export function VaultImport({ open, onOpenChange }: { open: boolean; onOpenChang
         const parsed = parseArchive(bytes, file.name);
         if (parsed.errors.length) {
           console.error("Archive parse errors:", parsed.errors);
-          throw new Error("Some archive files could not be read. Nothing was saved.");
+          const details = (parsed.errors as unknown[]).slice(0, 5).map(describeError).join("; ");
+          throw new Error(`${parsed.errors.length} archive error(s), nothing was saved: ${details}`);
         }
         records = parsed.records.map(fromParsed);
       }
@@ -133,7 +140,7 @@ export function VaultImport({ open, onOpenChange }: { open: boolean; onOpenChang
         )}
         {!v.data && <p className="text-sm text-muted-foreground">Your vault isn't ready yet.</p>}
         {error && (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" className="max-h-40 overflow-auto break-words text-sm text-destructive">
             {error}
           </p>
         )}
