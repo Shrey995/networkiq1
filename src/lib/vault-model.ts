@@ -12,6 +12,12 @@ export const emptyVault = ():VaultWorkspace=>({version:1,records:[],chats:[],col
 export function fromParsed(record:ParsedRecord):Evidence {
   return {id:crypto.randomUUID(),kind:record.kind,title:record.name||record.content.split('\n')[0]?.slice(0,120)||record.kind,content:record.content,person:record.person,company:record.company,role:record.role,date:record.date,topics:record.topics,file:record.source_file,url:record.url};
 }
+/** Drops records already saved, so re-importing an archive does not duplicate it. */
+export function newRecords(existing:Evidence[],incoming:Evidence[]):Evidence[]{
+  const key=(r:Evidence)=>JSON.stringify([r.content,r.kind==='resume'?'':r.date,r.person,r.url]);
+  const seen=new Set(existing.map(key));
+  return incoming.filter(r=>!seen.has(key(r)));
+}
 export function matchEvidence(records:Evidence[],query:string):Evidence[]{
   const terms=query.toLowerCase().split(/[^a-z0-9+#.]+/).filter(t=>t.length>2&&!['who','what','which','your','from','with','that','have','network','most','about','could','likely','show','find','strongest','professional','interests'].includes(t));
   if(!terms.length)return records;
