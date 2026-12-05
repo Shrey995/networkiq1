@@ -7,13 +7,7 @@ import {
   Trash2,
   Plus,
   ShieldCheck,
-  ArrowUpRight,
   FileUser,
-  MessagesSquare,
-  ScanSearch,
-  Users,
-  ChartNoAxesCombined,
-  Folder,
   Loader2,
   Trophy,
 } from "lucide-react";
@@ -33,17 +27,10 @@ import { useVault } from "./context";
 import { EvidenceList } from "./records";
 import { VaultChat } from "./chat";
 import { VaultImport } from "./import";
+import { Dashboard } from "./dashboard";
+import { PeopleDirectory } from "./people";
 import { Plans } from "../plans";
 import { LeadGeneration } from "./leads";
-
-const insights = [
-  { path: "/past-resumes", title: "Past resumes", icon: FileUser },
-  { path: "/interactions", title: "Interactions", icon: MessagesSquare },
-  { path: "/patterns", title: "Pattern detection", icon: ChartNoAxesCombined },
-  { path: "/leads", title: "Lead research", icon: ScanSearch },
-  { path: "/hires", title: "Potential hires", icon: Users },
-  { path: "/collections", title: "Collections", icon: Folder },
-] as const;
 
 const headings: Record<string, string> = {
   "/past-resumes": "Past resumes",
@@ -202,7 +189,8 @@ export function VaultPage({ pagePath }: { pagePath: string }) {
     if (path === "/resume") return <VaultResume />;
     if (path === "/achievements") return <VaultAchievements />;
     if (path.startsWith("/person/") || path.startsWith("/document/")) return <VaultDetail />;
-    if (path === "/") return <VaultOverview />;
+    if (path === "/") return <Dashboard />;
+    if (path === "/people") return <PeopleDirectory />;
     // The key resets the topic filter when moving between insight pages.
     return <InsightPage key={pathname} />;
   }
@@ -222,76 +210,6 @@ export function VaultPage({ pagePath }: { pagePath: string }) {
       )}
       {content()}
     </Shell>
-  );
-}
-
-function VaultOverview() {
-  const v = useVault();
-  const [importing, setImporting] = useState(false);
-  const records = v.data?.records ?? [];
-  const patterns = topicPatterns(records);
-  const time = (date?: string | null) => (date ? Date.parse(date) || 0 : 0);
-  const recent = [...records].sort((a, b) => time(b.date) - time(a.date)).slice(0, 5);
-  const stats: [string, number][] = [
-    ["Archive records", records.length],
-    ["Connections", records.filter((r) => r.kind === "connections").length],
-    ["Recurring topics", patterns.length],
-    ["Saved chats", v.data?.chats.length ?? 0],
-  ];
-
-  return (
-    <>
-      <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="mb-2 flex items-center gap-2 text-xs text-success">
-            <ShieldCheck className="size-4" />
-            Encrypted vault unlocked
-          </div>
-          <h1 className="text-3xl font-semibold">NetworkIQ</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Your professional archive, in perspective.</p>
-        </div>
-        <Button disabled={v.saving} onClick={() => setImporting(true)}>
-          <Upload />
-          Import archive
-        </Button>
-      </div>
-      <div className="mb-9 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {stats.map(([label, count]) => (
-          <article className="panel p-5" key={label}>
-            <p className="text-xs text-muted-foreground">{label}</p>
-            <p className="mt-3 text-3xl font-semibold">{count.toLocaleString()}</p>
-          </article>
-        ))}
-      </div>
-      <h2 className="mb-4 text-sm font-semibold">Explore your evidence</h2>
-      <div className="mb-9 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {insights.map((m) => (
-          <article className="panel p-5" key={m.path}>
-            <m.icon className="mb-4 size-6 text-primary" />
-            <Button variant="link" className="h-auto p-0 text-sm" asChild>
-              <Link to={m.path}>
-                {m.title}
-                <ArrowUpRight className="size-4" />
-              </Link>
-            </Button>
-          </article>
-        ))}
-      </div>
-      <section className="mb-8 border-y py-6">
-        <h2 className="mb-3 text-sm font-semibold">Evidence coverage</h2>
-        <div className="flex flex-wrap gap-6 text-xs text-muted-foreground">
-          <span>{records.filter((r) => r.date).length} records with dates</span>
-          <span>{records.filter((r) => r.kind === "resume").length} past resume records</span>
-          <span>{interactionTimeline(records).length} interaction records</span>
-        </div>
-        <p className="mt-3 text-xs text-muted-foreground">
-          Archive mentions are not proof of current buying intent, availability or investment willingness.
-        </p>
-      </section>
-      <h2 className="mb-4 text-sm font-semibold">Recent archive evidence</h2>
-      <EvidenceList records={recent} search={false} />
-      <VaultImport open={importing} onOpenChange={setImporting} />
-    </>
   );
 }
 
@@ -386,6 +304,11 @@ function VaultDetail() {
   if (!record) return <p role="alert">This evidence record is not in your unlocked vault.</p>;
 
   const external = safeExternalUrl(record.url);
+  const name = record.person.trim().toLowerCase();
+  const history =
+    record.kind === "connections" && name
+      ? interactionTimeline(v.data?.records ?? []).filter((r) => r.person.trim().toLowerCase() === name)
+      : [];
 
   return (
     <>
@@ -410,6 +333,12 @@ function VaultDetail() {
       <div className="mt-6">
         <EvidenceList records={[record]} search={false} />
       </div>
+      {history.length > 0 && (
+        <section className="mt-8">
+          <h2 className="niq-title">History matched by name · {history.length}</h2>
+          <EvidenceList records={history.slice(0, 30)} search={false} />
+        </section>
+      )}
     </>
   );
 }
