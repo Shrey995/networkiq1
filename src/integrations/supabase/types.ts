@@ -697,6 +697,7 @@ export type Database = {
         Row: {
           cloud_ai_enabled: boolean
           created_at: string
+          erase_verifier_hash: string | null
           salt: string
           user_id: string
         }
@@ -704,12 +705,14 @@ export type Database = {
         Insert: {
           cloud_ai_enabled?: boolean
           created_at?: string
+          erase_verifier_hash?: string | null
           salt: string
           user_id: string
         }
         Update: {
           cloud_ai_enabled?: boolean
           created_at?: string
+          erase_verifier_hash?: string | null
           salt?: string
           user_id?: string
         }
@@ -757,7 +760,7 @@ export type Database = {
       }
       claim_networkiq_job: { Args: { job_id: string }; Returns: boolean }
       erase_encrypted_workspace: {
-        Args: Record<PropertyKey, never>
+        Args: { p_verifier: string }
         Returns: undefined
       }
       initialize_encrypted_vault: {
@@ -782,6 +785,10 @@ export type Database = {
         }[]
       }
       networkiq_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      register_vault_verifier: {
+        Args: { p_verifier: string }
+        Returns: undefined
+      }
       reserve_cloud_request: {
         Args: Record<PropertyKey, never>
         Returns: undefined

@@ -36,6 +36,13 @@
       "when": 1796259466786,
       "tag": "0004_verified_subscription_event_updates",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796515622363,
+      "tag": "0005_lock_legacy_tables_and_gate_vault_erase",
+      "breakpoints": true
     }
   ]
 }

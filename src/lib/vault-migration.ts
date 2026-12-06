@@ -5,7 +5,7 @@ import type { Json } from '@/integrations/supabase/types';
 
 const tables=['imports','connections','documents','document_chunks','entity_relationships','import_files','processing_jobs','collections','collection_items','career_goals','conversations','chat_messages'] as const;
 export async function hasLegacyData(){
-  for(const table of ['imports','documents','conversations','collections','career_goals'] as const){const r=await supabase.from(table).select('id',{count:'exact',head:true});if(r.error)throw new Error('Could not check legacy data.');if(r.count)return true;}
+  // Legacy readable tables are locked and empty; only profile names and original files remain to migrate.
   const profile=await supabase.from('profiles').select('name').maybeSingle();if(profile.error)throw new Error('Could not check legacy profile.');if(profile.data?.name)return true;
   return (await legacyStorageFiles()).length>0;
 }
@@ -17,7 +17,7 @@ async function legacyStorageFiles(){
 const str=(row:Record<string,unknown>,key:string)=>typeof row[key]==='string'?row[key]:'';
 export async function copyLegacyToVault(current:VaultWorkspace,key:CryptoKey,owner:string,onProgress:(text:string)=>void):Promise<VaultWorkspace>{
   const legacy:Record<string,Record<string,unknown>[]>={};
-  for(const table of tables){onProgress(`Encrypting ${table.replaceAll('_',' ')}…`);const rows:Record<string,unknown>[]=[];for(let offset=0;;offset+=500){const r=await supabase.from(table).select('*').order('id').range(offset,offset+499);if(r.error)throw new Error('Could not read all legacy records. Nothing was erased.');rows.push(...r.data);if(r.data.length<500)break;}legacy[table]=rows;}
+  void tables; // locked legacy tables are no longer readable
   const profiles=await supabase.from('profiles').select('*').eq('id',owner);if(profiles.error)throw new Error('Could not preserve legacy profile.');legacy['profiles']=profiles.data;
   const records=[...current.records];const known=new Set(records.map(r=>r.id));
   for(const row of [...legacy['documents']??[],...legacy['connections']??[]]){const id=str(row,'id');if(known.has(id))continue;const isPerson=!('kind' in row);records.push(evidenceSchema.parse({id,kind:isPerson?'connections':str(row,'kind'),title:str(row,'title')||str(row,'name'),content:str(row,'content')||[str(row,'name'),str(row,'company'),str(row,'role'),str(row,'headline')].join('\n'),person:str(row,'person')||str(row,'name'),company:str(row,'company'),role:str(row,'role'),date:str(row,'occurred_at')||str(row,'connected_at')||null,topics:Array.isArray(row['topics'])?row['topics']:[],file:str(row,'source_file'),url:str(row,'url')}));known.add(id);}
