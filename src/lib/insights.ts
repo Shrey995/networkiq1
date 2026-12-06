@@ -1,5 +1,6 @@
 /** Facts counted from the unlocked archive, on the device. No scores, intent or predictions. */
 import type { Evidence } from "./vault-model";
+import { seniorityOf, type Seniority } from "./playbooks";
 
 const INTERACTIONS = new Set(["messages", "comments", "invitations", "reactions"]);
 const DAY = 86_400_000;
@@ -12,6 +13,8 @@ export type PersonSummary = {
   connectedOn: string | null;
   interactions: number;
   lastContact: string | null;
+  seniority: Seniority;
+  topics: string[];
 };
 
 const nameKey = (name: string) => name.trim().toLowerCase().replace(/\s+/g, " ");
@@ -41,6 +44,8 @@ export function summarizePeople(records: Evidence[]): PersonSummary[] {
         connectedOn: r.date,
         interactions: found?.count ?? 0,
         lastContact: found?.last ?? null,
+        seniority: seniorityOf(r.role),
+        topics: r.topics,
       };
     });
 }
@@ -94,3 +99,41 @@ export function initialsOf(name: string) {
   const letters = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => [...w][0] ?? "");
   return letters.join("").toUpperCase() || "N";
 }
+
+export const companyKey = (company: string) => company.trim().toLowerCase();
+
+/** Companies by number of connections. Spellings that differ only in case are one company. */
+export function companyCounts(people: PersonSummary[], limit = 12) {
+  const groups = new Map<string, { names: Map<string, number>; count: number; interacted: number }>();
+  for (const p of people) {
+    const name = p.company.trim();
+    if (!name) continue;
+    const group = groups.get(companyKey(name)) ?? { names: new Map(), count: 0, interacted: 0 };
+    group.names.set(name, (group.names.get(name) ?? 0) + 1);
+    group.count++;
+    if (p.interactions) group.interacted++;
+    groups.set(companyKey(name), group);
+  }
+  return [...groups.values()]
+    .map((g) => ({ company: [...g.names].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0] ?? "", count: g.count, interacted: g.interacted }))
+    .sort((a, b) => b.count - a.count || a.company.localeCompare(b.company))
+    .slice(0, limit);
+}
+
+/** Other connections at the same company (exact, case-insensitive match). */
+export function coworkers(people: PersonSummary[], person: Pick<PersonSummary, "id" | "company">) {
+  const company = companyKey(person.company);
+  if (!company) return [];
+  return people
+    .filter((p) => p.id !== person.id && companyKey(p.company) === company)
+    .sort((a, b) => (b.lastContact ?? "").localeCompare(a.lastContact ?? "") || a.name.localeCompare(b.name));
+}
+
+export type PersonSort = "recent" | "interactions" | "connected" | "name";
+
+export const PERSON_SORTS: Record<PersonSort, { label: string; compare: (a: PersonSummary, b: PersonSummary) => number }> = {
+  recent: { label: "Recent contact", compare: (a, b) => (b.lastContact ?? "").localeCompare(a.lastContact ?? "") || a.name.localeCompare(b.name) },
+  interactions: { label: "Most interactions", compare: (a, b) => b.interactions - a.interactions || a.name.localeCompare(b.name) },
+  connected: { label: "Recently connected", compare: (a, b) => (b.connectedOn ?? "").localeCompare(a.connectedOn ?? "") },
+  name: { label: "Name", compare: (a, b) => a.name.localeCompare(b.name) },
+};
