@@ -83,7 +83,7 @@ function VaultGate() {
     return (
       <div className="mx-auto flex min-h-[60vh] max-w-lg items-center justify-center gap-3 p-6">
         <Loader2 className="size-5 animate-spin" />
-        Loading encrypted vault…
+        {v.progress || "Loading encrypted vault…"}
       </div>
     );
   }

@@ -44,10 +44,11 @@ export async function saveRecordSets(records:Evidence[],key:CryptoKey,owner:stri
   for(const [i,chunk]of chunks.entries()){onProgress?.(i,chunks.length);const id=`records-${crypto.randomUUID()}`;await saveEncryptedBytes(id,new TextEncoder().encode(JSON.stringify(chunk)),key,owner,0);ids.push(id);}
   return ids;
 }
-export async function loadRecordSets(ids:string[],key:CryptoKey,owner:string){
-  const out:Evidence[]=[];
-  for(const id of ids){const stored=await readEncryptedRecord(id);if(!stored)throw new Error('Part of your encrypted records is missing.');out.push(...z.array(evidenceSchema).parse(JSON.parse(new TextDecoder().decode(await openVaultBytes(stored.envelope,key,owner,id)))));}
-  return out;
+export async function loadRecordSets(ids:string[],key:CryptoKey,owner:string,onProgress?:(done:number,total:number)=>void){
+  const results:Evidence[][]=new Array(ids.length);let next=0;let done=0;onProgress?.(0,ids.length);
+  async function worker(){while(next<ids.length){const i=next++;const id=ids[i]!;const stored=await readEncryptedRecord(id);if(!stored)throw new Error('Part of your encrypted records is missing.');results[i]=z.array(evidenceSchema).parse(JSON.parse(new TextDecoder().decode(await openVaultBytes(stored.envelope,key,owner,id))));onProgress?.(++done,ids.length);}}
+  await Promise.all(Array.from({length:Math.min(6,ids.length)},worker));
+  return results.flat();
 }
 export async function saveArchiveParts(id:string,bytes:Uint8Array<ArrayBuffer>,key:CryptoKey,owner:string){
   let parts=0;for(let i=0;i<bytes.length||parts===0;i+=CHUNK_BYTES){await saveEncryptedBytes(parts?`${id}-${parts}`:id,bytes.slice(i,i+CHUNK_BYTES),key,owner,0);parts++;}
