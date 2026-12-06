@@ -28,16 +28,17 @@ import { EvidenceList } from "./records";
 import { VaultChat } from "./chat";
 import { VaultImport } from "./import";
 import { Dashboard } from "./dashboard";
-import { PeopleDirectory } from "./people";
+import { Explorer } from "./explorer";
+import { coworkers, formatDate, summarizePeople } from "@/lib/insights";
+import { Landing } from "../landing";
 import { Plans } from "../plans";
-import { LeadGeneration } from "./leads";
 
 const headings: Record<string, string> = {
   "/past-resumes": "Past resumes",
   "/interactions": "Interactions",
   "/patterns": "Pattern detection",
   "/leads": "Lead research",
-  "/hires": "Potential hires",
+  "/hires": "Talent search",
   "/people": "People intelligence",
   "/knowledge": "Knowledge base",
   "/content": "Content intelligence",
@@ -59,9 +60,14 @@ function VaultGate() {
   const [password, setPassword] = useState("");
   const [repeat, setRepeat] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [understood, setUnderstood] = useState(false);
 
   async function submit() {
     if (submitting) return;
+    if (!v.settings && !understood) {
+      toast.error("Confirm that you understand the passphrase cannot be recovered.");
+      return;
+    }
     if (!v.settings && password !== repeat) {
       toast.error("Passphrases must match.");
       return;
@@ -88,23 +94,7 @@ function VaultGate() {
     );
   }
 
-  if (!user) {
-    return (
-      <main className="mx-auto max-w-xl px-6 py-16">
-        <Brand />
-        <h1 className="mb-3 mt-10 text-3xl font-semibold">NetworkIQ</h1>
-        <p className="mb-8 text-sm text-muted-foreground">Your private professional archive.</p>
-        <Button asChild>
-          <Link to="/auth">Sign in to your vault</Link>
-        </Button>
-        <div className="mt-10 border-t pt-5">
-          <Link className="text-xs text-primary" to="/privacy">
-            Privacy & AI disclosures
-          </Link>
-        </div>
-      </main>
-    );
-  }
+  if (!user) return <Landing />;
 
   return (
     <main className="mx-auto max-w-lg px-6 py-12">
@@ -151,12 +141,20 @@ function VaultGate() {
             />
           </label>
         )}
+        {!v.settings && (
+          <label className="flex items-start gap-2 rounded-md border bg-muted p-3 text-xs leading-6">
+            <input type="checkbox" className="mt-1.5" checked={understood} onChange={(e) => setUnderstood(e.target.checked)} />
+            <span>
+              I understand NetworkIQ cannot recover this passphrase, so I have saved it in a password manager. If I lose it, my vault stays locked for good.
+            </span>
+          </label>
+        )}
         {v.error && (
           <p role="alert" className="text-sm text-destructive">
             {v.error}
           </p>
         )}
-        <Button type="submit" disabled={!password || submitting}>
+        <Button type="submit" disabled={!password || submitting || (!v.settings && !understood)}>
           {submitting ? <Loader2 className="animate-spin" /> : <Unlock />}
           {v.settings ? "Unlock vault" : "Create vault"}
         </Button>
@@ -183,14 +181,15 @@ export function VaultPage({ pagePath }: { pagePath: string }) {
   function content() {
     if (path === "/ask" || path.startsWith("/chat/")) return <VaultChat key={pathname} />;
     if (path === "/plans") return <Plans />;
-    if (path === "/leads") return <LeadGeneration />;
+    if (path === "/leads") return <Explorer mode="leads" />;
+    if (path === "/hires") return <Explorer mode="talent" />;
     if (path === "/settings") return <VaultSettings />;
     if (path === "/collections") return <VaultCollections />;
     if (path === "/resume") return <VaultResume />;
     if (path === "/achievements") return <VaultAchievements />;
     if (path.startsWith("/person/") || path.startsWith("/document/")) return <VaultDetail />;
     if (path === "/") return <Dashboard />;
-    if (path === "/people") return <PeopleDirectory />;
+    if (path === "/people") return <Explorer mode="people" />;
     // The key resets the topic filter when moving between insight pages.
     return <InsightPage key={pathname} />;
   }
@@ -305,6 +304,8 @@ function VaultDetail() {
 
   const external = safeExternalUrl(record.url);
   const name = record.person.trim().toLowerCase();
+  const allPeople = record.kind === "connections" ? summarizePeople(v.data?.records ?? []) : [];
+  const colleagues = coworkers(allPeople, { id: record.id, company: record.company }).slice(0, 8);
   const history =
     record.kind === "connections" && name
       ? interactionTimeline(v.data?.records ?? []).filter((r) => r.person.trim().toLowerCase() === name)
@@ -333,6 +334,19 @@ function VaultDetail() {
       <div className="mt-6">
         <EvidenceList records={[record]} search={false} />
       </div>
+      {colleagues.length > 0 && (
+        <section className="mt-8">
+          <h2 className="niq-title">Also at {record.company} · {colleagues.length}{colleagues.length === 8 ? "+" : ""}</h2>
+          <div className="niq-grid">
+            {colleagues.map((c) => (
+              <Link key={c.id} to="/person/$id" params={{ id: c.id }} className="panel niq-record">
+                <span className="niq-row"><span className="niq-avatar">{c.name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span><span className="niq-grow"><b>{c.name}</b><small>{c.role || "Role not recorded"}</small></span></span>
+                <span className="niq-foot"><span>{c.interactions ? `${c.interactions} items` : "No matched interactions"}</span><span>{c.lastContact ? `Last ${formatDate(c.lastContact)}` : ""}</span></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       {history.length > 0 && (
         <section className="mt-8">
           <h2 className="niq-title">History matched by name · {history.length}</h2>

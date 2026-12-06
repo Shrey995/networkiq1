@@ -1,14 +1,16 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Building2, FileUser, MessagesSquare, Search, ShieldCheck, Sparkles, Upload, Users } from "lucide-react";
+import { ArrowRight, Building2, Check, FileUser, MessagesSquare, Search, ShieldCheck, Sparkles, Upload, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { topicPatterns } from "@/lib/vault-model";
 import { formatDate, initialsOf, monthlyActivity, quietContacts, summarizePeople, topValues } from "@/lib/insights";
+import { FOCUSES } from "@/lib/playbooks";
 import { useVault } from "./context";
+import { setFocus, useFocus } from "./use-focus";
 import { EvidenceList } from "./records";
 import { VaultImport } from "./import";
 
-const SUGGESTIONS = [
+const DEFAULT_QUESTIONS = [
   "Which connections mention angel investing or venture capital?",
   "Which archived roles mention recruiting or hiring?",
   "Find interactions about product management",
@@ -18,6 +20,7 @@ export function Dashboard() {
   const v = useVault();
   const navigate = useNavigate();
   const [importing, setImporting] = useState(false);
+  const focus = useFocus();
   const [question, setQuestion] = useState("");
   const records = useMemo(() => v.data?.records ?? [], [v.data?.records]);
   const view = useMemo(() => {
@@ -41,14 +44,39 @@ export function Dashboard() {
     { label: "Archive records", value: records.length, icon: FileUser, tone: "tone-amber", to: "/knowledge" },
   ] as const;
 
+  const steps = [
+    { label: "Create your encrypted vault", done: true },
+    { label: "Import your LinkedIn export or a resume", done: records.length > 0, action: records.length ? null : (
+      <span className="niq-actions">
+        <Button size="sm" disabled={v.saving} onClick={() => setImporting(true)}><Upload /> Import</Button>
+        <Button size="sm" variant="ghost" asChild><Link to="/linkedin-export-guide">How to export</Link></Button>
+      </span>
+    ) },
+    { label: "Choose your focus", done: focus !== null },
+    { label: "Ask your first question", done: (v.data?.chats.length ?? 0) > 0, action: null },
+    { label: "Save a shortlist to a collection", done: (v.data?.collections ?? []).some((c) => c.items.length > 0), action: null },
+  ];
+  const finished = steps.filter((x) => x.done).length;
+  const questions = focus?.questions ?? DEFAULT_QUESTIONS;
+
   return (
     <div className="niq-stack">
       <section className="niq-hero">
         <p className="niq-badge">
           <ShieldCheck size={14} /> Vault unlocked · analysed on this device
         </p>
-        <h1>Who in your network can help next?</h1>
-        <p className="niq-sub">Search your own archive. Every answer links back to the record behind it.</p>
+        <h1>{focus?.headline ?? "What will you use NetworkIQ for?"}</h1>
+        <p className="niq-sub">{focus?.promise ?? "Pick a focus and we will tailor the shortcuts and questions. You can change it at any time."}</p>
+        {!focus && (
+          <div className="niq-focus">
+            {FOCUSES.map((f) => (
+              <button type="button" key={f.id} className="niq-focus-card" onClick={() => setFocus(f.id)}>
+                <b>{f.label}</b>
+                <small>{f.blurb}</small>
+              </button>
+            ))}
+          </div>
+        )}
         <form
           className="niq-ask"
           onSubmit={(e) => {
@@ -69,26 +97,38 @@ export function Dashboard() {
           </Button>
         </form>
         <div className="niq-chips">
-          {SUGGESTIONS.map((s) => (
+          {questions.map((s) => (
             <button type="button" className="niq-chip" key={s} onClick={() => ask(s)}>
               {s}
             </button>
           ))}
         </div>
+        {focus && (
+          <div className="niq-actions niq-hero-actions">
+            <Button asChild variant="outline" size="sm"><Link to={focus.tool.to}>{focus.tool.label} <ArrowRight /></Link></Button>
+            <button type="button" className="niq-inline" onClick={() => setFocus(null)}>Change focus ({focus.label})</button>
+          </div>
+        )}
       </section>
 
-      {!records.length ? (
-        <section className="panel niq-onboard">
-          <h2>Bring in your archive</h2>
-          <ol>
-            <li><b>1</b><span>Request a copy of your data from LinkedIn, or find a past resume.</span></li>
-            <li><b>2</b><span>Import the ZIP, CSV or PDF. It is encrypted on your device.</span></li>
-            <li><b>3</b><span>Ask questions and explore people, topics and history.</span></li>
+      {finished < steps.length && (
+        <section className="panel niq-card" aria-label="Getting started">
+          <header><h2>Get started</h2><span className="niq-muted">{finished} of {steps.length} done</span></header>
+          <div className="niq-progress" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={finished}><i style={{ width: `${(finished / steps.length) * 100}%` }} /></div>
+          <ol className="niq-steps">
+            {steps.map((x) => (
+              <li key={x.label} className={x.done ? "is-done" : ""}>
+                <span className="niq-tick">{x.done ? <Check size={13} /> : null}</span>
+                <span className="niq-grow">{x.label}</span>
+                {!x.done && x.action}
+              </li>
+            ))}
           </ol>
-          <Button disabled={v.saving} onClick={() => setImporting(true)}>
-            <Upload /> Import archive
-          </Button>
         </section>
+      )}
+
+      {!records.length ? (
+        <p className="niq-muted niq-pass">Keep your vault passphrase in a password manager. NetworkIQ cannot recover it for you.</p>
       ) : (
         <>
           <div className="niq-stats">
@@ -141,7 +181,7 @@ export function Dashboard() {
             </section>
 
             <section className="panel niq-card niq-wide">
-              <header><h2>Quiet for 6+ months</h2><span className="niq-muted">By latest item from them in your archive</span></header>
+              <header><h2>Worth reconnecting</h2><span className="niq-muted">No item from them in 6+ months, by your archive</span></header>
               {view.quiet.map((p) => (
                 <Link to="/person/$id" params={{ id: p.id }} className="niq-row" key={p.id}>
                   <span className="niq-avatar">{initialsOf(p.name)}</span>
