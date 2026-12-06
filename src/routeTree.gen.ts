@@ -12,11 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as LinkedinExportGuideRouteImport } from './routes/linkedin-export-guide'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WhoTouchesYourDataRouteImport } from './routes/who-touches-your-data'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
 import { Route as AuthenticatedAskRouteImport } from './routes/_authenticated/ask'
 import { Route as AuthenticatedCareerRouteImport } from './routes/_authenticated/career'
@@ -56,6 +58,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LinkedinExportGuideRoute = LinkedinExportGuideRouteImport.update({
+  id: '/linkedin-export-guide',
+  path: '/linkedin-export-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -79,6 +86,11 @@ const SafetyRoute = SafetyRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhoTouchesYourDataRoute = WhoTouchesYourDataRouteImport.update({
+  id: '/who-touches-your-data',
+  path: '/who-touches-your-data',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAchievementsRoute =
@@ -211,11 +223,13 @@ const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/linkedin-export-guide': typeof LinkedinExportGuideRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/terms': typeof TermsRoute
+  '/who-touches-your-data': typeof WhoTouchesYourDataRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/ask': typeof AuthenticatedAskRoute
   '/career': typeof AuthenticatedCareerRoute
@@ -244,11 +258,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/linkedin-export-guide': typeof LinkedinExportGuideRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/terms': typeof TermsRoute
+  '/who-touches-your-data': typeof WhoTouchesYourDataRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/ask': typeof AuthenticatedAskRoute
   '/career': typeof AuthenticatedCareerRoute
@@ -279,11 +295,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/linkedin-export-guide': typeof LinkedinExportGuideRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/safety': typeof SafetyRoute
   '/terms': typeof TermsRoute
+  '/who-touches-your-data': typeof WhoTouchesYourDataRoute
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/ask': typeof AuthenticatedAskRoute
   '/_authenticated/career': typeof AuthenticatedCareerRoute
@@ -314,11 +332,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/linkedin-export-guide'
     | '/privacy'
     | '/refunds'
     | '/reset-password'
     | '/safety'
     | '/terms'
+    | '/who-touches-your-data'
     | '/achievements'
     | '/ask'
     | '/career'
@@ -347,11 +367,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/linkedin-export-guide'
     | '/privacy'
     | '/refunds'
     | '/reset-password'
     | '/safety'
     | '/terms'
+    | '/who-touches-your-data'
     | '/achievements'
     | '/ask'
     | '/career'
@@ -381,11 +403,13 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/linkedin-export-guide'
     | '/privacy'
     | '/refunds'
     | '/reset-password'
     | '/safety'
     | '/terms'
+    | '/who-touches-your-data'
     | '/_authenticated/achievements'
     | '/_authenticated/ask'
     | '/_authenticated/career'
@@ -416,11 +440,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  LinkedinExportGuideRoute: typeof LinkedinExportGuideRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundsRoute: typeof RefundsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SafetyRoute: typeof SafetyRoute
   TermsRoute: typeof TermsRoute
+  WhoTouchesYourDataRoute: typeof WhoTouchesYourDataRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -447,6 +473,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/linkedin-export-guide': {
+      id: '/linkedin-export-guide'
+      path: '/linkedin-export-guide'
+      fullPath: '/linkedin-export-guide'
+      preLoaderRoute: typeof LinkedinExportGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -482,6 +515,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/who-touches-your-data': {
+      id: '/who-touches-your-data'
+      path: '/who-touches-your-data'
+      fullPath: '/who-touches-your-data'
+      preLoaderRoute: typeof WhoTouchesYourDataRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/achievements': {
@@ -710,11 +750,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  LinkedinExportGuideRoute: LinkedinExportGuideRoute,
   PrivacyRoute: PrivacyRoute,
   RefundsRoute: RefundsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SafetyRoute: SafetyRoute,
   TermsRoute: TermsRoute,
+  WhoTouchesYourDataRoute: WhoTouchesYourDataRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
